@@ -61,3 +61,54 @@ describe("DatabaseIO: graph load", () => {
     expect([...graph.notes.keys()].sort()).toEqual(["a", "b"]);
   });
 });
+
+describe("DatabaseIO: reloadPaths", () => {
+  /*
+    Reads every note at once, like the Android bridge, and then holds
+    on to what it read until the test lets go: the window in which a
+    pull can change the files behind a load that has already read them.
+  */
+  class GatedStorageProvider extends MockStorageProvider {
+    readonly batchRead = Promise.withResolvers<void>();
+    readonly release = Promise.withResolvers<void>();
+
+    async readObjectsAsStrings(requestPaths: string[]): Promise<string[]> {
+      const contents = await Promise.all(
+        requestPaths.map((path) => super.readObjectAsString(path)),
+      );
+      this.batchRead.resolve();
+      await this.release.promise;
+      return contents;
+    }
+  }
+
+  it("should take in a note a pull added after the load", async () => {
+    const storageProvider = new MockStorageProvider();
+    await storageProvider.writeObject("a.subtext", "Note A");
+    const io = new DatabaseIO({ storageProvider });
+    await io.getGraph();
+
+    await storageProvider.writeObject("b.subtext", "Note B");
+    await io.reloadPaths(["b.subtext"]);
+
+    const graph = await io.getGraph();
+    expect([...graph.notes.keys()].sort()).toEqual(["a", "b"]);
+  });
+
+  it("should take in a pull that lands while the graph loads", async () => {
+    const storageProvider = new GatedStorageProvider();
+    await storageProvider.writeObject("a.subtext", "Note A");
+    const io = new DatabaseIO({ storageProvider });
+
+    // A cold start: the first load and the first pull run side by side.
+    const loading = io.getGraph();
+    await storageProvider.batchRead.promise;
+    await storageProvider.writeObject("b.subtext", "Note B");
+    const reloading = io.reloadPaths(["b.subtext"]);
+    storageProvider.release.resolve();
+    await Promise.all([loading, reloading]);
+
+    const graph = await io.getGraph();
+    expect([...graph.notes.keys()].sort()).toEqual(["a", "b"]);
+  });
+});
