@@ -89,6 +89,7 @@ export default class GitSync {
     unpushedCommits: 0,
     lastSyncedAt: null,
     error: null,
+    offlineReason: null,
   };
 
   constructor(options: GitSyncOptions) {
@@ -325,6 +326,7 @@ export default class GitSync {
       this.#emit({
         state: "idle",
         error: null,
+        offlineReason: null,
         lastSyncedAt: Date.now(),
       });
       this.#failures = 0;
@@ -509,7 +511,7 @@ export default class GitSync {
       ? error.stderr.trim() || error.message
       : error instanceof Error ? error.message : String(error);
     if (failure === "offline") {
-      this.#emit({ state: "offline", error: null });
+      this.#emit({ state: "offline", error: null, offlineReason: message });
     } else if (failure === "rejected") {
       /*
         Still behind after a pull — the pull waited for unsaved changes,

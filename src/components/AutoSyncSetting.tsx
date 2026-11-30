@@ -61,6 +61,16 @@ const AutoSyncSetting = () => {
         })
         : null}
     </p>}
+    {
+      /*
+        Text, never the tooltip: the tooltip is HTML. Shown because an
+        app the OS keeps off the network looks offline too.
+      */
+      status.enabled && status.state === "offline" && status.offlineReason
+        && <p>
+          {l("sync.offline-reason", { message: status.offlineReason })}
+        </p>
+    }
     {status.enabled && status.error && <p className="error">
       {status.error.message}
     </p>}

@@ -82,4 +82,11 @@ export interface SyncStatus {
   /** Milliseconds since the epoch of the last successful exchange. */
   lastSyncedAt: number | null;
   error: { kind: SyncErrorKind; message: string } | null;
+  /*
+    git's or ssh's own words for the last attempt that counted as offline.
+    "Offline" is a guess from the wording; a remote that is up but
+    blocked for this app alone (macOS's Local Network permission) reads
+    the same, and only the message tells the two apart.
+  */
+  offlineReason: string | null;
 }

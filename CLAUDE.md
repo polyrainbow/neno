@@ -288,7 +288,12 @@ stub opens the Command Line Tools installer.
   LAN-only remote is unreachable whenever the laptop is elsewhere.
   `classifyError.ts` decides; only auth failures, a missing remote and
   unrelated histories are errors. Failures retry with backoff, and the
-  renderer's `online` event retries at once.
+  renderer's `online` event retries at once. The status keeps git's
+  words as `offlineReason`, shown in the sync setting: on macOS 15+ the
+  ssh git starts counts as NENO, and without Local Network permission a
+  LAN remote fails with "No route to host" — offline by the wording,
+  while every other app reaches it. `NSLocalNetworkUsageDescription`
+  (`electron-builder.yml`) is the text of that permission's prompt.
 - **When:** push after every commit; pull on folder open, on window
   focus (at most once a minute), every 5 minutes while focused, and when
   a push is rejected. A pull waits while the window has unsaved changes

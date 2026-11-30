@@ -400,6 +400,8 @@ describe("GitSync", { timeout: 30_000 }, () => {
         unpushedCommits: 1,
         error: null,
       });
+      // git's own words, so a blocked app is not taken for a dead network.
+      expect(sync.getStatus().offlineReason).toMatch(/neno-test\.invalid/);
     });
 
     it("never makes a save wait for the network", async () => {

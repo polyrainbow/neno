@@ -139,6 +139,8 @@ data class SyncStatus(
   val unpushedCommits: Int = 0,
   val lastSyncedAt: Long? = null,
   val error: SyncErrorInfo? = null,
+  /** The last offline failure in the library's own words; see types.ts. */
+  val offlineReason: String? = null,
 ) {
   fun toJson(): JSONObject = JSONObject()
     .put("repo", repo)
@@ -157,4 +159,5 @@ data class SyncStatus(
         JSONObject().put("kind", it.kind.json).put("message", it.message)
       } ?: JSONObject.NULL,
     )
+    .put("offlineReason", offlineReason ?: JSONObject.NULL)
 }
