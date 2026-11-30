@@ -10,6 +10,7 @@ import useConfirmDiscardingUnsavedChangesDialog
 import { isInitialized } from "../lib/LocalDataStorage";
 import { LOCAL_GRAPH_ID } from "../config";
 import { navigateTo } from "../lib/navigation";
+import useGitEnabled from "../hooks/useGitEnabled";
 
 /*
   Closing the app menu after calling navigate() is essential.
@@ -36,6 +37,7 @@ const AppMenu = ({ ref, onSelect }: AppMenuProps) => {
   const isSmallScreen = useIsSmallScreen();
   const confirmDiscardingUnsavedChanges
     = useConfirmDiscardingUnsavedChangesDialog();
+  const gitEnabled = useGitEnabled();
 
   if (!isAppMenuOpen) return null;
 
@@ -107,6 +109,34 @@ const AppMenu = ({ ref, onSelect }: AppMenuProps) => {
         setIsAppMenuOpen(false);
       }}
     />
+    {
+      /*
+        As in the navigation rail: this menu stands in for the rail on
+        small screens, and the phone app always has one.
+      */
+      gitEnabled && <AppMenuItem
+        disabled={!isInitialized()}
+        label={l("menu.history")}
+        icon="history"
+        onClick={async () => {
+          onSelect();
+
+          const target = getAppPath(
+            PathTemplate.HISTORY,
+            new Map([["GRAPH_ID", LOCAL_GRAPH_ID]]),
+          );
+          if (pathname === target) return;
+
+          if (unsavedChanges) {
+            await confirmDiscardingUnsavedChanges();
+            setUnsavedChanges(false);
+          }
+
+          navigateTo(target);
+          setIsAppMenuOpen(false);
+        }}
+      />
+    }
     <AppMenuItem
       disabled={!isInitialized()}
       label={l("menu.stats")}
