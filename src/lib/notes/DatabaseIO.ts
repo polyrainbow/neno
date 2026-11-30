@@ -484,8 +484,16 @@ export default class DatabaseIO {
     folder, as git reports them.
   */
   async reloadPaths(paths: string[]): Promise<void> {
-    // Nothing cached yet: the next getGraph() reads everything anyway.
-    if (!this.#loadedGraph) return;
+    /*
+      Nothing cached and nothing loading: the next getGraph() reads
+      everything anyway. A load under way is another matter — it may have
+      read these files before the pull changed them. On Android a cold
+      start runs the first pull and the first load side by side, and a
+      lost reload kept the graph stale until the next restart. Waiting
+      for that load (getGraph() below does) and reading the paths again
+      afterwards is right either way.
+    */
+    if (!this.#loadedGraph && !this.#graphRetrievalInProgress) return;
 
     if (paths.length > DatabaseIO.#MAX_INCREMENTAL_RELOAD) {
       await this.getGraph(true);
