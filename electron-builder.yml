@@ -24,6 +24,14 @@ mac:
   target: dmg
   category: public.app-category.productivity
   icon: build/icon.png
+  # The remote is often a machine on the LAN, and on macOS 15+ the ssh
+  # that git starts counts as NENO: without Local Network permission it
+  # gets "No route to host", which reads as offline. The prompt asking
+  # for that permission shows this text.
+  extendInfo:
+    NSLocalNetworkUsageDescription: >-
+      NENO syncs your notes with a git remote, which may be a computer
+      on your local network.
 
 dmg:
   artifactName: NENO-${version}.dmg

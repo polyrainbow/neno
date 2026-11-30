@@ -289,7 +289,14 @@ class GitSync(
         pull(target)
         push(target)
       }
-      emit(status.copy(state = SyncState.IDLE, error = null, lastSyncedAt = now()))
+      emit(
+        status.copy(
+          state = SyncState.IDLE,
+          error = null,
+          offlineReason = null,
+          lastSyncedAt = now(),
+        ),
+      )
       failures = 0
     } catch (error: Throwable) {
       reportFailure(error)
@@ -621,7 +628,13 @@ class GitSync(
       return
     }
     when (ClassifyError.classify(error)) {
-      NetworkFailure.OFFLINE -> emit(status.copy(state = SyncState.OFFLINE, error = null))
+      NetworkFailure.OFFLINE -> emit(
+        status.copy(
+          state = SyncState.OFFLINE,
+          error = null,
+          offlineReason = ClassifyError.message(error),
+        ),
+      )
       /*
         Still behind after a pull — the pull waited for unsaved changes,
         or another device pushed again in between. The retry sorts it.

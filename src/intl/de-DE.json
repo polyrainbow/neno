@@ -227,6 +227,7 @@
   "sync.last-synced": "zuletzt synchronisiert {time}",
   "sync.no-remote": "Dieses Repository hat kein Remote. Füge eines in der Kommandozeile hinzu (git remote add origin …), um es zu synchronisieren.",
   "sync.no-remote.android": "Dieser Graph wurde nicht von einem Git-Server eingerichtet, daher gibt es nichts, womit er synchronisiert werden könnte.",
+  "sync.offline-reason": "Letzter Versuch: {message}",
   "sync.state.error": "Synchronisierung braucht Aufmerksamkeit",
   "sync.state.offline": "Offline · wartende Commits: {count}",
   "sync.state.synced": "Synchronisiert",

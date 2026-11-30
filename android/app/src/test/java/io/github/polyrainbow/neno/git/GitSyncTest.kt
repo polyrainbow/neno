@@ -5,6 +5,7 @@ import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -376,6 +377,8 @@ class GitSyncTest {
     assertEquals(SyncState.OFFLINE, status.state)
     assertEquals(1, status.unpushedCommits)
     assertNull(status.error)
+    // The library's own words, so a blocked app is not taken for a dead network.
+    assertNotNull(status.offlineReason)
     ssh.close()
   }
 
