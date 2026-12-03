@@ -639,6 +639,13 @@ input:checked + .slider::before {
   width: 100%;
   box-sizing: border-box;
   font-family: var(--code-font);
+  font-size: var(--small-font-size);
+  line-height: 1.5;
   word-break: break-all;
   resize: none;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--small-interactive-element-padding);
+  background: var(--accent-color-interactible);
+  color: var(--font-color);
 }

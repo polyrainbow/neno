@@ -1,23 +1,84 @@
 .settings-view {
   display: flex;
   flex-direction: column;
-  gap: var(--default-gap);
 
   h1 {
     margin: 0;
   }
 
+  /*
+    One setting after another, set apart by a rule. The space between
+    two settings is larger than the space inside one, so each reads as
+    a group.
+  */
   .setting {
     display: flex;
     flex-direction: column;
     gap: var(--default-gap);
+    max-width: 40rem;
+    padding-block: calc(1.5 * var(--default-gap));
+    line-height: 1.5;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    & + .setting {
+      border-top: var(--line-width) solid var(--accent-color-interactible);
+    }
+
+    /*
+      The flex gap is the only spacing between the parts of a setting:
+      margins on top of it would make it uneven, and trimming the text
+      box to the glyphs makes the gap the visible one. Not around a
+      button or an input: the trim would cut into its box.
+    */
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h2,
+    p:not(:has(button, input)) {
+      text-box: trim-both cap alphabetic;
+    }
 
     h2 {
-      margin: 0;
+      font-size: var(--large-font-size);
+      line-height: normal;
     }
 
     select {
       width: fit-content;
+    }
+
+    .error {
+      color: var(--error-and-danger-text-color);
+    }
+
+    .sync-state {
+      font-weight: var(--bold);
+    }
+  }
+
+  /* A label above its text input */
+  .setting-field {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--small-gap) / 2);
+    max-width: 24rem;
+  }
+
+  label:has(> input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--small-gap);
+
+    input {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin: 0;
+      flex-shrink: 0;
     }
   }
 }
