@@ -13,28 +13,24 @@ const GitConfigSetting = () => {
 
   return <section className="setting">
     <h2>{l("git-config.heading")}</h2>
-    <p>
-      <label>
-        {l("git-config.user-name.label")}
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onBlur={commit}
-        />
-      </label>
-    </p>
-    <p>
-      <label>
-        {l("git-config.user-email.label")}
-        <input
-          type="text"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          onBlur={commit}
-        />
-      </label>
-    </p>
+    <label className="setting-field">
+      {l("git-config.user-name.label")}
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        onBlur={commit}
+      />
+    </label>
+    <label className="setting-field">
+      {l("git-config.user-email.label")}
+      <input
+        type="text"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        onBlur={commit}
+      />
+    </label>
   </section>;
 };
 
