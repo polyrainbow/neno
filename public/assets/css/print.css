@@ -21,4 +21,20 @@
         padding-right: 0;
         margin: 0;
     }
+
+    /*
+      Keep a heading on the same page as the content that follows it, also
+      when up to two empty lines separate them.
+    */
+    div[data-lexical-editor="true"] {
+      & > .s-heading,
+      & > .s-heading + p:has(> br:only-child),
+      & > .s-heading + p:has(> br:only-child) + p:has(> br:only-child) {
+        break-after: avoid;
+      }
+
+      & > .s-heading {
+        break-inside: avoid;
+      }
+    }
   }
