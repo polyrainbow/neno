@@ -1,7 +1,7 @@
 {
   "name": "neno",
   "productName": "NENO",
-  "version": "11.5.3",
+  "version": "11.5.4",
   "description": "NENO is a note-taking app that helps you manage your personal knowledge garden.",
   "type": "module",
   "main": "dist-electron/main.cjs",
