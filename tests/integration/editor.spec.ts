@@ -63,6 +63,25 @@ test.describe("Editor view", () => {
     expect(title).toBe("Welcome to NENO");
   });
 
+  test("should highlight sigils of a note opened from the list", async ({ page }) => {
+    await page.keyboard.type("# Heading\ntext");
+    await page.click("#button_save");
+    await page.getByLabel("No unsaved changes").waitFor();
+    await page.click("#button_new");
+    await expect(page.locator("[data-lexical-editor] .s-heading"))
+      .toHaveCount(0);
+    await page.click(".sidebar .note-list .note-list-item");
+    await expect(page.locator("[data-lexical-editor] .s-heading"))
+      .toHaveCount(1);
+
+    const highlighted = await page.evaluate(() => {
+      // @ts-ignore — CSS Custom Highlight API not in current lib.dom.d.ts
+      const highlight = CSS.highlights.get("heading-block-sigil");
+      return Array.from(highlight as Iterable<Range>, (r) => r.toString());
+    });
+    expect(highlighted).toEqual(["#"]);
+  });
+
   test("should have correct number of editor paragraphs", async ({ page }) => {
     page.emulateMedia({ colorScheme: "dark" });
     await page.keyboard.type(DEMO_NOTE);
