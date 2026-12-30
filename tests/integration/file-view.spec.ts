@@ -119,4 +119,34 @@ test.describe("File view", () => {
   test("should have slug as document title", async ({ page }) => {
     await expect(page).toHaveTitle("files/test.txt");
   });
+
+  test(
+    "should scroll the header controls without the page on small screens",
+    async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+
+      const expectOnlyHeaderToScroll = async () => {
+        const controls = page.locator(".header-left-content");
+        await controls.waitFor();
+        const result = await controls.evaluate((element) => {
+          element.scrollLeft = 10000;
+          window.scrollTo(10000, 0);
+          return {
+            controlsScrollLeft: element.scrollLeft,
+            pageScrollLeft: window.scrollX,
+          };
+        });
+        expect(result.controlsScrollLeft).toBeGreaterThan(0);
+        expect(result.pageScrollLeft).toBe(0);
+        await expect(page.locator("#app-menu-toggle")).toBeInViewport({
+          ratio: 1,
+        });
+      };
+
+      await expectOnlyHeaderToScroll();
+      await page.getByText("Show all files").click();
+      await page.locator(".files-view-preview-box").nth(0).waitFor();
+      await expectOnlyHeaderToScroll();
+    },
+  );
 });
