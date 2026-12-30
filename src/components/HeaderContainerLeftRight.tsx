@@ -17,7 +17,11 @@ const HeaderContainerLeftRight = ({
       <div className="header-left">
         <AppMenuToggle />
         <HistoryNavigationButtons />
-        {leftContent}
+        {
+          leftContent
+            ? <div className="header-left-content">{leftContent}</div>
+            : ""
+        }
       </div>
       <div className="header-right">
         {rightContent}

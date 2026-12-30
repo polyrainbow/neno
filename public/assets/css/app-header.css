@@ -28,14 +28,39 @@
 
   .header-left {
     display: flex;
-    justify-content: center;
+    min-width: 0;
     height: var(--header-bar-height);
     align-items: center;
     gap: var(--small-gap);
   }
-  
+
+  /*
+    Scrolls on its own when it does not fit, so that it does not widen the
+    page. The padding keeps focus outlines from being clipped, the negative
+    margin makes up for it.
+  */
+  .header-left-content {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    align-items: center;
+    gap: var(--small-gap);
+    overflow: auto;
+    padding: 0 var(--outline-thickness);
+    margin: 0 calc(-1 * var(--outline-thickness));
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    & > * {
+      flex-shrink: 0;
+    }
+  }
+
   .header-right {
     display: flex;
+    flex-shrink: 0;
     height: var(--header-bar-height);
     align-items: center;
   }
