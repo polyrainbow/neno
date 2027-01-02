@@ -31,8 +31,8 @@
     justify-content: center;
 
     .files-view-preview-box {
-      width: 12.5rem;
-      min-height: 15.063rem;
+      /* Shrinks only where two full-size cells do not fit, e.g. on phones */
+      width: min(12.5rem, calc((100% - var(--default-gap)) / 2));
       background: var(--accent-color-interactible);
       border-radius: var(--border-radius);
       overflow: hidden;
@@ -44,15 +44,16 @@
         display: block;
 
         &.file-type-icon {
-          width: 9.375rem;
-          height: 9.375rem;
-          padding: 1.563rem;
+          box-sizing: border-box;
+          width: 100%;
+          aspect-ratio: 1;
+          padding: 12.5%;
           display: block;
         }
     
         &.preview-image {
-          width: 12.5rem;
-          height: 12.5rem;
+          width: 100%;
+          aspect-ratio: 1;
           padding: 0;
           object-fit: cover;
         }
